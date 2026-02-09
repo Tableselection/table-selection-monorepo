@@ -1,17 +1,21 @@
 {
-  "name": "table-selection-monorepo",
+  "name": "table-selection-api",
   "version": "1.0.0",
-  "description": "Table Selection — 5 versões em monorepo com Git worktrees",
+  "description": "Table Selection API — REST API, rate limiting, webhooks",
+  "main": "server.js",
   "scripts": {
-    "light": "cd ts-light && npm start",
-    "pro": "cd ts-pro && npm start",
-    "enterprise": "cd ts-enterprise && npm start",
-    "api": "cd ts-api && npm start",
-    "mobile": "cd ts-mobile && npm start",
-    "install:all": "cd ts-light && npm i && cd ../ts-pro && npm i && cd ../ts-enterprise && npm i && cd ../ts-api && npm i && cd ../ts-mobile && npm i",
-    "test:all": "cd ts-light && node scripts/health-check.js && cd ../ts-pro && node scripts/health-check.js && cd ../ts-enterprise && node scripts/health-check.js && cd ../ts-api && node scripts/health-check.js && cd ../ts-mobile && node scripts/health-check.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
-  "keywords": ["poker", "table-selection", "monorepo"],
-  "license": "UNLICENSED",
-  "private": true
+  "dependencies": {
+    "axios": "^1.6.5",
+    "csv-parse": "^5.5.3",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.0",
+    "sql.js": "^1.10.3",
+    "uuid": "^9.0.0"
+  }
 }
